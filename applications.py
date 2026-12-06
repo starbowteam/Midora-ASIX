@@ -64,8 +64,8 @@ def build_asx_member_nickname(application: dict[str, Any]) -> str:
     irl_name = (application.get("irlName") or extract_legacy_irl_name(application.get("nameAge", "")) or "Имя").strip()
     static_value = extract_static_id(application.get("nameStatic", "")) or "Static-ID"
     suffix = f" | {static_value}"
-    max_name_length = max(1, 32 - len("ASX | ") - len(suffix))
-    return f"ASX | {irl_name[:max_name_length]}{suffix}"[:32]
+    max_name_length = max(1, 32 - len("FED | ") - len(suffix))
+    return f"FED | {irl_name[:max_name_length]}{suffix}"[:32]
 
 
 def build_formatted_nickname(prefix: str, irl_name: str, static_id: str) -> str:

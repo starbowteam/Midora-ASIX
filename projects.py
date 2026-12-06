@@ -18,7 +18,7 @@ def get_project(guild_or_id: discord.Guild | int | None) -> dict[str, Any] | Non
 
 def get_project_name(guild_id: int | None) -> str:
     project = get_project(guild_id)
-    return str(project.get("project_name")) if project else "ASIXEZ"
+    return str(project.get("project_name")) if project else "FEDERAL"
 
 
 def is_allowed_guild_id(guild_id: int | None) -> bool:
@@ -47,9 +47,9 @@ def get_server_label(server: str) -> str:
     if server == FAMQ_SERVER_FRIEND_VERIFICATION:
         return f"{EMOJI_FRIEND_TEXT} Верификация для друзей"
     if server == FEDRU_APPLICATION_SERVER:
-        return f"{EMOJI_ACCEPT_TEXT} ASIXEZ RU"
+        return f"{EMOJI_ACCEPT_TEXT} FEDERAL RU"
     if server == FAMQ_SERVER_DENVER:
-        return "🏔️ Denver"
+        return "🏔️ Арбат РМРП"
     if server == FAMQ_SERVER_ORLANDO:
         return f"{EMOJI_ORLANDO_TEXT} Orlando"
     if server == FAMQ_SERVER_SF:
@@ -61,9 +61,9 @@ def get_server_plain_label(server: str) -> str:
     if server == FAMQ_SERVER_FRIEND_VERIFICATION:
         return "Верификация для друзей"
     if server == FEDRU_APPLICATION_SERVER:
-        return "ASIXEZ RU"
+        return "FEDERAL RU"
     if server == FAMQ_SERVER_DENVER:
-        return "Denver"
+        return "Арбат РМРП"
     if server == FAMQ_SERVER_ORLANDO:
         return "Orlando"
     return "San Francisco" if server == FAMQ_SERVER_SF else "Detroit"
