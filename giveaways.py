@@ -221,7 +221,7 @@ class GiveawayModal(discord.ui.Modal, title="Создание розыгрыша
             return
 
         if interaction.guild is None or interaction.guild.id != FAMQ_GUILD_ID:
-            await interaction.response.send_message("Команда доступна только на сервере ASIXEZ.", ephemeral=True)
+            await interaction.response.send_message("Команда доступна только на сервере FEDERAL.", ephemeral=True)
             return
 
         await interaction.response.defer(ephemeral=True, thinking=True)
@@ -270,4 +270,3 @@ class GiveawayModal(discord.ui.Modal, title="Создание розыгрыша
         ensure_giveaway_task(giveaway_id)
 
         await interaction.followup.send(f"Розыгрыш #{giveaway_id} опубликован в <#{channel.id}>.", ephemeral=True)
-

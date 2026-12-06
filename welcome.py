@@ -50,30 +50,35 @@ class WelcomeDirectMessageCard(discord.ui.LayoutView):
         line_emoji = get_guild_emoji_text(guild, EMOJI_WELCOME_LINE_ID, "•")
         applications_url = f"https://discord.com/channels/{guild.id}/{FAMQ_PANEL_CHANNEL_ID}"
 
-        register_button = discord.ui.Button(
-            label="Регистрация",
-            emoji="🔗",
-            style=discord.ButtonStyle.link,
-            url=REGISTER_URL,
-        )
-
-        card = discord.ui.Container(
-            discord.ui.TextDisplay(f"# {title_emoji} Добро пожаловать в ASIXEZ"),
+        items: list[discord.ui.Item] = [
+            discord.ui.TextDisplay(f"# {title_emoji} Добро пожаловать в FEDERAL"),
             large_separator(),
             discord.ui.TextDisplay(
                 f"{line_emoji} Заявку на вступление можно оставить здесь: [канал заявок]({applications_url})\n"
-                f"{line_emoji} Не вводил промокод? Напиши в игровой чат `/promo ASIX`\n"
-                f"{line_emoji} Наш YouTube: https://www.youtube.com/@asixezzz"
+                f"{line_emoji} Не вводил промокод? Напиши в игровой чат `/promo FEDERAL`"
             ),
             large_separator(),
             discord.ui.TextDisplay(
-                "## Промокод семьи `/promo ASIX`\n"
-                "> Получай **$50.000** и **7 дней Majestic Premium**"
+                "## Промокод семьи `/promo FEDERAL`\n"
+                "> Получай **$50.000** и **7 дней Premium**"
             ),
             large_separator(),
             welcome_gallery(),
-            discord.ui.ActionRow(register_button),
-        )
+        ]
+        # Кнопка появится, когда для РМРП выдадут ссылку регистрации (REGISTER_URL).
+        if REGISTER_URL:
+            items.append(
+                discord.ui.ActionRow(
+                    discord.ui.Button(
+                        label="Регистрация",
+                        emoji="🔗",
+                        style=discord.ButtonStyle.link,
+                        url=REGISTER_URL,
+                    )
+                )
+            )
+
+        card = discord.ui.Container(*items)
         self.add_item(card)
 
 
