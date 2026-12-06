@@ -10,7 +10,7 @@ def setup_logging(base_dir: Path) -> logging.Logger:
     """Configure concise console output and a bounded production log file."""
     logs_dir = base_dir / "logs"
     logs_dir.mkdir(parents=True, exist_ok=True)
-    logger = logging.getLogger("asixez_bot")
+    logger = logging.getLogger("federal_bot")
     if logger.handlers:
         return logger
 

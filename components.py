@@ -9,24 +9,22 @@ from config import (
     FAMQ_MEDIA_CHANNEL_ID,
     FAMQ_PANEL_CHANNEL_ID,
     FAMQ_RESULTS_CHANNEL_ID,
-    WELCOME_BANNER_ATTACHMENT_URL,
-    WELCOME_BANNER_FILENAME,
-    WELCOME_BANNER_PATH,
 )
 
 
-REGISTER_URL = "https://majestic-rp.ru/register?utm_campaign=ASIX"
+# Ссылка на регистрацию по промокоду. Пока пустая: старая вела на Majestic,
+# для РМРП ссылку ещё не выдали — кнопки «Регистрация» временно скрыты.
+REGISTER_URL = ""
 
 
 def welcome_banner_file() -> discord.File | None:
-    """Свежий File с картинкой приветствия.
+    """Вложение с картинкой приветствия.
 
-    Картинка отправляется вложением, а не ссылкой: подписанные ссылки Discord CDN
-    (`?ex=...&hm=...`) перестают отвечать примерно через сутки после выдачи.
+    Возвращает None: баннер теперь везде один и тот же анимированный GIF,
+    подключённый по ссылке FAMILY_BRAND_BANNER_URL, поэтому вложение не нужно.
+    Функция сохранена, чтобы не трогать вызовы в index.py и welcome.py.
     """
-    if not WELCOME_BANNER_PATH.exists():
-        return None
-    return discord.File(WELCOME_BANNER_PATH, filename=WELCOME_BANNER_FILENAME)
+    return None
 
 
 def large_separator() -> discord.ui.Separator:
@@ -42,14 +40,8 @@ def brand_gallery() -> discord.ui.MediaGallery:
 
 
 def welcome_gallery() -> discord.ui.MediaGallery:
-    """Картинка приветствия: вложением, а при его отсутствии — баннером семьи.
-
-    Ссылка на вложение работает только вместе с самим файлом. Если файла нет
-    (например, папку assets забыли задеплоить), карточка всё равно должна
-    публиковаться — просто с фирменным баннером вместо welcome-картинки.
-    """
-    url = WELCOME_BANNER_ATTACHMENT_URL if WELCOME_BANNER_PATH.exists() else FAMILY_BRAND_BANNER_URL
-    return discord.ui.MediaGallery(discord.MediaGalleryItem(url))
+    """Картинка приветствия — общий фирменный баннер семьи (GIF по ссылке)."""
+    return discord.ui.MediaGallery(discord.MediaGalleryItem(FAMILY_BRAND_BANNER_URL))
 
 
 class FamilyInfoCard(discord.ui.LayoutView):
@@ -70,21 +62,14 @@ class FamilyInfoCard(discord.ui.LayoutView):
     ) -> None:
         super().__init__(timeout=None)
 
-        register_button = discord.ui.Button(
-            label="Регистрация",
-            emoji="🔗",
-            style=discord.ButtonStyle.link,
-            url=REGISTER_URL,
-        )
-
-        card = discord.ui.Container(
+        items: list[discord.ui.Item] = [
             discord.ui.TextDisplay("# Информация о семье"),
             large_separator(),
-            discord.ui.TextDisplay("## Добро пожаловать в нашу семью на Majestic Denver!"),
+            discord.ui.TextDisplay("## Добро пожаловать в нашу семью на Арбат РМРП!"),
             large_separator(),
             discord.ui.TextDisplay(
-                "## Наш семейный промокод `/promo ASIX`\n"
-                "> Получай **$50.000** и **7 дней Majestic Premium**"
+                "## Наш семейный промокод `/promo FEDERAL`\n"
+                "> Получай **$50.000** и **7 дней Premium**"
             ),
             large_separator(),
             discord.ui.TextDisplay(
@@ -95,6 +80,19 @@ class FamilyInfoCard(discord.ui.LayoutView):
             ),
             large_separator(),
             welcome_gallery(),
-            discord.ui.ActionRow(register_button),
-        )
+        ]
+        # Кнопка появится, когда для РМРП выдадут ссылку регистрации (REGISTER_URL).
+        if REGISTER_URL:
+            items.append(
+                discord.ui.ActionRow(
+                    discord.ui.Button(
+                        label="Регистрация",
+                        emoji="🔗",
+                        style=discord.ButtonStyle.link,
+                        url=REGISTER_URL,
+                    )
+                )
+            )
+
+        card = discord.ui.Container(*items)
         self.add_item(card)

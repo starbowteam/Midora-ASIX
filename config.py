@@ -123,12 +123,18 @@ ANTI_NUKE_LIMITS = {
 }
 SPAM_LIMIT = env_int("FAMQ_SPAM_LIMIT", 5)
 MSK_TZ = timezone(timedelta(hours=3), name="MSK")
-RESTART_HOURS_MSK = (8, 20)
+# Плановый перезапуск отключён: пустой кортеж — бот не перезапускается по
+# расписанию. Перезапуск остаётся доступен вручную командой /restart.
+RESTART_HOURS_MSK: tuple[int, ...] = ()
 
 # --- Баннеры ---
-# Единственный фирменный баннер семьи. Используется точечно: карточка панели заявок,
-# карточка самой заявки, личные сообщения по заявкам и панель голосовых комнат.
-FAMILY_BRAND_BANNER_URL = "https://cdn.discordapp.com/banners/1466147160763666472/6dd2eab1023614a0ecb833de6bda25b3.png?size=1024"
+# Единственный фирменный баннер семьи (анимированный GIF). Лежит в репозитории и
+# подключается по прямой ссылке: Discord проксирует и кэширует её, поэтому каждый
+# показ баннера не грузит хост бота. Используется везде: карточка панели заявок,
+# карточка самой заявки, личные сообщения, welcome-карточка и панель голосовых комнат.
+FAMILY_BRAND_BANNER_URL = (
+    "https://raw.githubusercontent.com/starbowteam/Midora-ASIX/refs/heads/main/assets/federal_banner.gif"
+)
 PANEL_BANNER_URL = FAMILY_BRAND_BANNER_URL
 
 # Картинка welcome/информации лежит рядом с кодом: подписанные ссылки Discord CDN
@@ -145,7 +151,7 @@ WELCOME_ICON_ATTACHMENT_URL = f"attachment://{WELCOME_ICON_FILENAME}"
 # --- Константы серверов ---
 FAMQ_SERVER_DETROIT = "detroit"
 FAMQ_SERVER_DENVER = "denver"
-# Кастомный эмодзи Denver с сервера семьи. Его имя берётся из кэша сервера при публикации.
+# Кастомный эмодзи сервера семьи (Арбат РМРП). Его имя берётся из кэша сервера при публикации.
 DENVER_EMOJI_ID = 1518856005113610370
 FAMQ_SERVER_SF = "sf"
 FAMQ_SERVER_ORLANDO = "orlando"
@@ -180,7 +186,7 @@ COLOR_LOG_APPLICATION = 0x41454D
 # Показывается в сообщении о перезапуске. Нужна, чтобы одним взглядом понять,
 # какой код реально крутится на хосте, а не гадать, доехал ли деплой.
 # Обновляется при каждом изменении кода.
-BUILD_TAG = "2026-09-09.1"
+BUILD_TAG = "2026-12-06.1"
 
 # --- Список гильдий ---
 PROJECT_GUILD_IDS = (FAMQ_GUILD_ID, FEDRU_GUILD_ID)
@@ -215,7 +221,7 @@ EMOJI_WELCOME_LINE_ID = 1468592121203392643
 # --- Эмодзи (объекты) ---
 EMOJI_DETROIT = discord.PartialEmoji(name="detroit", id=1495013594587332668)
 EMOJI_SF = discord.PartialEmoji(name="san_francisco", id=1495013800426868878)
-EMOJI_ORLANDO = discord.PartialEmoji(name="orlando", id=1495013800426868878)
+EMOJI_ORLANDO = discord.PartialEmoji(name="orlando", id=1496182029895860426)
 EMOJI_REVIEW = discord.PartialEmoji(name="review", id=1495013592200777838, animated=True)
 EMOJI_ACCEPT = discord.PartialEmoji(name="accept", id=1495013589583401083, animated=True)
 EMOJI_CALL = discord.PartialEmoji(name="call", id=1495013587373002782, animated=True)
@@ -256,8 +262,8 @@ GLOBAL_APPLICATION_PING_ROLE_IDS = [
 # --- Конфигурации проектов ---
 PROJECT_CONFIGS: dict[int, dict[str, Any]] = {
     FAMQ_GUILD_ID: {
-        "project_name": "ASIXEZ",
-        "application_name": "ASIXEZ",
+        "project_name": "FEDERAL",
+        "application_name": "FEDERAL",
         "panel_mode": "single_server",
         "panel_channel_id": FAMQ_PANEL_CHANNEL_ID,
         "info_channel_id": FAMQ_INFO_CHANNEL_ID,
@@ -276,13 +282,13 @@ PROJECT_CONFIGS: dict[int, dict[str, Any]] = {
         "dm_fallback_channel_id": FAMQ_DM_FALLBACK_CHANNEL_ID,
         "interview_channel_ids": list(FAMQ_INTERVIEW_CHANNEL_IDS),
         "waiting_channel_id": FAMQ_WAITING_CHANNEL_ID,
-        "promo_code": "ASIX",
-        "promo_register_url": "https://majestic-rp.ru/register?utm_campaign=ASIX",
-        # В панели семьи доступна только заявка на Denver.
+        "promo_code": "FEDERAL",
+        "promo_register_url": "",
+        # В панели семьи доступна только заявка на Арбат РМРП.
         "application_options": [
             {
                 "key": FAMQ_SERVER_DENVER,
-                "label": "Denver",
+                "label": "Арбат РМРП",
                 "emoji": "🏔️",
                 "emoji_text": "🏔️",
                 "recruiter_roles": [
@@ -302,12 +308,11 @@ PROJECT_CONFIGS: dict[int, dict[str, Any]] = {
         ],
     },
     FEDRU_GUILD_ID: {
-        "project_name": "ASIXEZ RU",
-        "application_name": "ASIXEZ RU",
+        "project_name": "FEDERAL RU",
+        "application_name": "FEDERAL RU",
         "panel_mode": "single_server",
         "panel_channel_id": FEDRU_PANEL_CHANNEL_ID,
         "info_channel_id": FEDRU_INFO_CHANNEL_ID,
-        "family_info_channel_id": None,
         "media_channel_id": None,
         "results_channel_id": FEDRU_RESULTS_CHANNEL_ID,
         "voice_panel_channel_id": FEDRU_VOICE_PANEL_CHANNEL_ID,
@@ -322,12 +327,12 @@ PROJECT_CONFIGS: dict[int, dict[str, Any]] = {
         "dm_fallback_channel_id": None,
         "interview_channel_ids": [],
         "waiting_channel_id": None,
-        "promo_code": "ASIX",
-        "promo_register_url": "https://majestic-rp.ru/register?utm_campaign=ASIX",
+        "promo_code": "FEDERAL",
+        "promo_register_url": "",
         "application_options": [
             {
                 "key": FEDRU_APPLICATION_SERVER,
-                "label": "ASIXEZ RU",
+                "label": "FEDERAL RU",
                 "emoji": EMOJI_ACCEPT,
                 "emoji_text": EMOJI_ACCEPT_TEXT,
                 "recruiter_roles": [FEDRU_RECRUITER_ROLE_ID],
