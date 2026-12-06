@@ -148,7 +148,7 @@ def build_result_embed(
                 (
                     "> После выдачи роли поставьте ник по форме, указанной в личных сообщениях."
                     if is_friend
-                    else "> Никнейм на сервере: ASIXEZ | Ник | Статик."
+                    else "> Никнейм на сервере: FEDERAL | Ник | Статик."
                 ),
             ]
         )
@@ -172,7 +172,7 @@ def build_result_embed(
 
 
 def build_panel_embed(guild_id: int, guild: discord.Guild | None = None) -> discord.Embed:
-    """Панель заявок для проектов без Components V2-карточки (ASIXEZ RU)."""
+    """Панель заявок для проектов без Components V2-карточки (FEDERAL RU)."""
     from state import get_visible_application_options
 
     project = get_project(guild_id)
@@ -193,8 +193,8 @@ def build_panel_embed(guild_id: int, guild: discord.Guild | None = None) -> disc
         ]
     )
     embed = make_embed(description=description, color=COLOR_PANEL)
-    embed.set_author(name=project.get("project_name", "ASIXEZ") if project else "ASIXEZ")
-    embed.set_footer(text="ASIXEZ • Application Center • обычно 20-60 минут")
+    embed.set_author(name=project.get("project_name", "FEDERAL") if project else "FEDERAL")
+    embed.set_footer(text="FEDERAL • Application Center • обычно 20-60 минут")
     return embed
 
 
@@ -334,7 +334,7 @@ def build_nickname_report_embed(bad_members: list[tuple[discord.Member, str]]) -
             color=COLOR_SOFT,
             timestamp=datetime.now(timezone.utc),
         )
-        embed.set_footer(text=f"ASIXEZ • {format_log_time_msk()}")
+        embed.set_footer(text=f"FEDERAL • {format_log_time_msk()}")
         return embed
 
     lines = [f"- {member.mention} → `{prefix} | Имя РЛ | Static-ID`" for member, prefix in bad_members[:35]]
@@ -350,7 +350,7 @@ def build_nickname_report_embed(bad_members: list[tuple[discord.Member, str]]) -
         color=COLOR_MUTED,
         timestamp=datetime.now(timezone.utc),
     )
-    embed.set_footer(text=f"ASIXEZ • найдено: {len(bad_members)} • {format_log_time_msk()}")
+    embed.set_footer(text=f"FEDERAL • найдено: {len(bad_members)} • {format_log_time_msk()}")
     return embed
 
 

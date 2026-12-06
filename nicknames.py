@@ -43,7 +43,7 @@ NICKNAME_RULES: tuple[tuple[int, str], ...] = (
     (FAMQ_BOSS_ROLE_ID, "Boss"),
     (FAMQ_HIGH_ROLE_ID, "High"),
     (FAMQ_RECRUITER_ROLE_ID, "Rec"),
-    (APPLICATION_EXTRA_ACCEPT_ROLE_ID, "ASX"),
+    (APPLICATION_EXTRA_ACCEPT_ROLE_ID, "FED"),
 )
 
 
@@ -80,7 +80,7 @@ def build_nickname_dm_embed(guild: discord.Guild, prefix: str) -> discord.Embed:
         title="Проверьте никнейм",
         description="\n".join(
             [
-                f"{line_emoji} Ваш никнейм на сервере ASIXEZ сейчас не соответствует форме.",
+                f"{line_emoji} Ваш никнейм на сервере FEDERAL сейчас не соответствует форме.",
                 f"{line_emoji} Нужный формат: **`{prefix} | Имя РЛ | Статик`**",
                 "",
                 "Нажмите кнопку ниже, укажите имя РЛ и Static-ID — бот сам поставит правильный никнейм.",
@@ -116,7 +116,7 @@ class NicknameSelfFixModal(discord.ui.Modal):
     async def on_submit(self, interaction: discord.Interaction) -> None:
         member = await get_famq_member_for_interaction(interaction)
         if member is None:
-            await interaction.response.send_message("Не удалось найти вас на сервере ASIXEZ.", ephemeral=True)
+            await interaction.response.send_message("Не удалось найти вас на сервере FEDERAL.", ephemeral=True)
             return
 
         prefix = get_required_nickname_prefix(member)
@@ -154,7 +154,7 @@ class NicknameSelfFixView(discord.ui.View):
     async def fix_button(self, interaction: discord.Interaction, button: discord.ui.Button) -> None:
         member = await get_famq_member_for_interaction(interaction)
         if member is None:
-            await interaction.response.send_message("Не удалось найти вас на сервере ASIXEZ.", ephemeral=True)
+            await interaction.response.send_message("Не удалось найти вас на сервере FEDERAL.", ephemeral=True)
             return
         prefix = get_required_nickname_prefix(member)
         if prefix is None:
@@ -170,7 +170,7 @@ class StaffPanelView(discord.ui.View):
     @discord.ui.button(label="Обновить", style=discord.ButtonStyle.secondary, custom_id="famq_staff_panel_refresh")
     async def refresh(self, interaction: discord.Interaction, _button: discord.ui.Button) -> None:
         if interaction.guild is None or interaction.guild.id != FAMQ_GUILD_ID:
-            await interaction.response.send_message("Эта кнопка доступна только на сервере ASIXEZ.", ephemeral=True)
+            await interaction.response.send_message("Эта кнопка доступна только на сервере FEDERAL.", ephemeral=True)
             return
 
         await interaction.response.defer(ephemeral=True)
@@ -258,9 +258,7 @@ async def publish_nickname_report(guild: discord.Guild) -> bool:
     if guild.id != FAMQ_GUILD_ID:
         return False
     try:
-        channel = guild.get_channel(FAMQ_NICKNAME_REPORT_CHANNEL_ID) or await guild.fetch_channel(
-            FAMQ_NICKNAME_REPORT_CHANNEL_ID
-        )
+        channel = guild.get_channel(FAMQ_NICKNAME_REPORT_CHANNEL_ID) or await guild.fetch_channel(FAMQ_NICKNAME_REPORT_CHANNEL_ID)
     except Exception as error:
         console_log(f"Nickname report channel fetch failed: {error}")
         return False
