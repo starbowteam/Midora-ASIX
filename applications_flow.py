@@ -92,7 +92,7 @@ class ApplicationPanelCard(LoggedErrorsMixin, discord.ui.LayoutView):
         self.guild_id = guild_id
         actual_guild = guild or bot.get_guild(guild_id)
         intro_emoji = get_guild_emoji_text(actual_guild, EMOJI_APPLICATION_INTRO_ID, "✦")
-        denver_emoji = get_custom_emoji_markup(actual_guild, DENVER_EMOJI_ID, "Denver")
+        denver_emoji = get_custom_emoji_markup(actual_guild, DENVER_EMOJI_ID, "Arbat")
         is_open = bool(get_visible_application_options(guild_id))
 
         apply_button = discord.ui.Button(
@@ -109,7 +109,7 @@ class ApplicationPanelCard(LoggedErrorsMixin, discord.ui.LayoutView):
             large_separator(),
             discord.ui.TextDisplay(
                 "Заполни анкету — после проверки рекрутеры свяжутся с тобой.\n\n"
-                f"**Заявки принимаются на сервере {denver_emoji} Denver.**"
+                f"**Заявки принимаются на сервере {denver_emoji} Арбат РМРП.**"
             ),
             small_separator(),
             discord.ui.TextDisplay(
@@ -394,16 +394,15 @@ class ApplicationCard(LoggedErrorsMixin, discord.ui.LayoutView):
             build_dm_embed(
                 "Верификация одобрена" if is_friend_verification else "Заявка принята",
                 (
-                    "Вы успешно прошли верификацию на друга, в семье ASIXEZ. "
+                    "Вы успешно прошли верификацию на друга, в семье FEDERAL. "
                     "Просьба поставить ник по форме на нашем сервере: Имя (IRL) | Имя/Ник(В игре)"
                     if is_friend_verification
                     else "\n".join(
                         [
                             f"Ваша заявка была успешно принята рекрутером: **<@{interaction.user.id}>**.",
                             "- Для получения инвайта обратитесь к любому старшему в игре.",
-                            "- На данный момент Вы в академии семьи, чтобы получить ранг смените фамилию в игре на ASIXEZ, и обратитесь к любому старшему для повышения.",
-                            "- Если Вы не вводили промокод, то введите в чат `/promo ASIX`, и получите 50.000$ при достижении 3 уровня, и дополнительные 50.000 от нашей семьи за ввод промокода.",
-                            "- Регистрация по промокоду: https://majestic-rp.ru/register?utm_campaign=ASIX",
+                            "- На данный момент Вы в академии семьи, чтобы получить ранг смените фамилию в игре на FEDERAL, и обратитесь к любому старшему для повышения.",
+                            "- Если Вы не вводили промокод, то введите в чат `/promo FEDERAL`, и получите 50.000$ при достижении 3 уровня, и дополнительные 50.000 от нашей семьи за ввод промокода.",
                         ]
                     )
                 ),
@@ -419,7 +418,7 @@ class ApplicationCard(LoggedErrorsMixin, discord.ui.LayoutView):
         )
         await interaction.followup.send(f"Заявка #{self.app_id} принята. Канал будет удалён.", ephemeral=True)
         application_action_locks.pop(self.app_id, None)
-        schedule_channel_deletion(int(app.get("channelId") or 0), "Заявка FAMQ принята")
+        schedule_channel_deletion(int(app.get("channelId") or 0), "Заявка FEDERAL принята")
 
     async def reject_callback(self, interaction: discord.Interaction) -> None:
         app = await self._guard(interaction)
@@ -629,7 +628,7 @@ class RejectModal(LoggedErrorsMixin, discord.ui.Modal):
                     ]
                     if is_friend_verification
                     else [
-                        f"Ваша заявка в ASIXEZ была отклонена рекрутером: <@{interaction.user.id}>.",
+                        f"Ваша заявка в FEDERAL была отклонена рекрутером: <@{interaction.user.id}>.",
                         f"Проект: **{project_name}**",
                         f"**Причина:** {reject_reason}",
                         "Вы можете подать заявку повторно исправив свою ошибку.",
@@ -648,7 +647,7 @@ class RejectModal(LoggedErrorsMixin, discord.ui.Modal):
         )
         await interaction.followup.send(f"Заявка #{self.app_id} отклонена. Канал будет удалён.", ephemeral=True)
         application_action_locks.pop(self.app_id, None)
-        schedule_channel_deletion(int(app.get("channelId") or 0), "Заявка FAMQ отклонена")
+        schedule_channel_deletion(int(app.get("channelId") or 0), "Заявка FEDERAL отклонена")
 
 
 class CallSelectView(LoggedErrorsMixin, discord.ui.View):
