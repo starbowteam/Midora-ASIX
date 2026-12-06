@@ -99,6 +99,11 @@ def restart_process_now() -> None:
 
 
 async def restart_process_later() -> None:
+    # Плановый перезапуск отключён (RESTART_HOURS_MSK пуст): бот работает без
+    # ежедневных перезапусков, вручную — командой /restart.
+    if not RESTART_HOURS_MSK:
+        console_log("Scheduled restarts are disabled: RESTART_HOURS_MSK is empty")
+        return
     while True:
         try:
             now = datetime.now(MSK_TZ)
@@ -116,6 +121,9 @@ async def restart_process_later() -> None:
 
 def ensure_restart_task() -> None:
     global restart_task
+    if not RESTART_HOURS_MSK:
+        console_log("Scheduled restarts are disabled: RESTART_HOURS_MSK is empty")
+        return
     if restart_task is not None and not restart_task.done():
         return
     if restart_task is not None:
@@ -177,8 +185,8 @@ async def collect_restart_issues(guild: discord.Guild, setup_issues: list[str] |
         elif not isinstance(category, discord.CategoryChannel):
             issues.append(f"канал {category_id} не является категорией — заявки будут создаваться без категории")
 
-    if not WELCOME_BANNER_PATH.exists():
-        issues.append(f"нет файла картинки приветствия: {WELCOME_BANNER_PATH}")
+    if not FAMILY_BRAND_BANNER_URL:
+        issues.append("не задана ссылка фирменного баннера FAMILY_BRAND_BANNER_URL")
 
     return issues
 
@@ -692,7 +700,7 @@ async def on_guild_join(guild: discord.Guild) -> None:
 async def on_ready() -> None:
     global startup_done, command_sync_done
     await bot.change_presence(
-        activity=discord.Activity(type=discord.ActivityType.watching, name="discord.gg/diamondshop")
+        activity=discord.Activity(type=discord.ActivityType.watching, name="FEDERAL")
     )
     ensure_restart_task()
     await restore_persistent_views()

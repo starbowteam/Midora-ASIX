@@ -32,14 +32,14 @@ def make_storage(directory: Path) -> BotStorage:
 class ApplicationLogicTests(unittest.TestCase):
     def test_nickname_uses_irl_name_and_static_id(self) -> None:
         nickname = build_asx_member_nickname({"irlName": "Александр Иванов", "nameStatic": "Player 7654321"})
-        self.assertEqual(nickname, "ASX | Александр Иванов | 7654321")
+        self.assertEqual(nickname, "FED | Александр Иванов | 7654321")
 
     def test_nickname_never_exceeds_discord_limit(self) -> None:
         nickname = build_asx_member_nickname(
             {"irlName": "Максимилиан Александрович Пржевальский", "nameStatic": "Nick 12345678"}
         )
         self.assertLessEqual(len(nickname), 32)
-        self.assertTrue(nickname.startswith("ASX | "))
+        self.assertTrue(nickname.startswith("FED | "))
         self.assertTrue(nickname.endswith("| 12345678"))
 
     def test_legacy_nickname_parser(self) -> None:
@@ -121,7 +121,7 @@ class ProjectConfigTests(unittest.TestCase):
         import config
 
         self.assertEqual(config.PANEL_BANNER_URL, config.FAMILY_BRAND_BANNER_URL)
-        self.assertIn("banners/1466147160763666472", config.FAMILY_BRAND_BANNER_URL)
+        self.assertIn("assets/federal_banner.gif", config.FAMILY_BRAND_BANNER_URL)
 
 
 class CardStructureTests(unittest.TestCase):
@@ -133,12 +133,15 @@ class CardStructureTests(unittest.TestCase):
         return [child["type"] for child in container["components"]]
 
     def test_family_info_card_has_banner_before_button(self) -> None:
+        import components
         from components import FamilyInfoCard
 
         types = self.component_types(FamilyInfoCard())
         self.assertIn(12, types, "нет MediaGallery с баннером")
-        self.assertIn(1, types, "нет ActionRow с кнопкой")
-        self.assertLess(types.index(12), types.index(1), "баннер должен идти перед кнопкой")
+        if components.REGISTER_URL:
+            # Кнопка регистрации появляется только когда ссылка задана.
+            self.assertIn(1, types, "нет ActionRow с кнопкой")
+            self.assertLess(types.index(12), types.index(1), "баннер должен идти перед кнопкой")
 
     def test_family_info_card_has_no_accent_stripe(self) -> None:
         from components import FamilyInfoCard
@@ -201,7 +204,7 @@ class CardStructureTests(unittest.TestCase):
 
 
 class BannerFallbackTests(unittest.TestCase):
-    """Карточки должны публиковаться даже если файла картинки нет на диске."""
+    """Баннер теперь единый и берётся по ссылке, поэтому карточки не зависят от файлов на диске."""
 
     @staticmethod
     def gallery_url(view) -> str:
@@ -210,38 +213,18 @@ class BannerFallbackTests(unittest.TestCase):
                 return child["items"][0]["media"]["url"]
         raise AssertionError("в карточке нет MediaGallery")
 
-    def test_welcome_gallery_uses_attachment_when_file_exists(self) -> None:
+    def test_welcome_gallery_uses_brand_banner_url(self) -> None:
         import config
         from components import FamilyInfoCard
 
-        if not config.WELCOME_BANNER_PATH.exists():
-            self.skipTest("файл картинки отсутствует локально")
-        self.assertEqual(self.gallery_url(FamilyInfoCard()), config.WELCOME_BANNER_ATTACHMENT_URL)
-
-    def test_welcome_gallery_falls_back_to_brand_banner(self) -> None:
-        import config
-        import components
-        from components import FamilyInfoCard
-
-        original = config.WELCOME_BANNER_PATH
-        missing = original.parent / "__no_such_banner__.jpg"
-        components.WELCOME_BANNER_PATH = missing
-        try:
-            url = self.gallery_url(FamilyInfoCard())
-        finally:
-            components.WELCOME_BANNER_PATH = original
+        url = self.gallery_url(FamilyInfoCard())
         self.assertEqual(url, config.FAMILY_BRAND_BANNER_URL)
         self.assertFalse(url.startswith("attachment://"))
 
-    def test_banner_file_is_none_when_missing(self) -> None:
+    def test_banner_file_is_not_used(self) -> None:
         import components
 
-        original = components.WELCOME_BANNER_PATH
-        components.WELCOME_BANNER_PATH = original.parent / "__no_such_banner__.jpg"
-        try:
-            self.assertIsNone(components.welcome_banner_file())
-        finally:
-            components.WELCOME_BANNER_PATH = original
+        self.assertIsNone(components.welcome_banner_file())
 
 
 class WelcomeNoticeTests(unittest.TestCase):
