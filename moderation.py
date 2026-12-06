@@ -229,7 +229,7 @@ async def _toggle_application_command(ctx: commands.Context, action: str) -> Non
 @bot.command(name="staffpanels")
 async def staff_panels_command(ctx: commands.Context) -> None:
     if ctx.guild is None or ctx.guild.id != FAMQ_GUILD_ID:
-        await ctx.reply("Команда доступна только на основном сервере ASIXEZ.", mention_author=False, delete_after=5)
+        await ctx.reply("Команда доступна только на основном сервере FEDERAL.", mention_author=False, delete_after=5)
         return
     member = ctx.author if isinstance(ctx.author, discord.Member) else None
     if not has_application_control_access(member, guild_id=ctx.guild.id) and not ctx.author.guild_permissions.manage_guild:
