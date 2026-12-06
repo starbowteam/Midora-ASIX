@@ -313,6 +313,7 @@ PROJECT_CONFIGS: dict[int, dict[str, Any]] = {
         "panel_mode": "single_server",
         "panel_channel_id": FEDRU_PANEL_CHANNEL_ID,
         "info_channel_id": FEDRU_INFO_CHANNEL_ID,
+        "family_info_channel_id": None,
         "media_channel_id": None,
         "results_channel_id": FEDRU_RESULTS_CHANNEL_ID,
         "voice_panel_channel_id": FEDRU_VOICE_PANEL_CHANNEL_ID,
