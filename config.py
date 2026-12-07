@@ -128,13 +128,12 @@ MSK_TZ = timezone(timedelta(hours=3), name="MSK")
 RESTART_HOURS_MSK: tuple[int, ...] = ()
 
 # --- Баннеры ---
-# Единственный фирменный баннер семьи (анимированный GIF). Лежит в репозитории и
-# подключается по прямой ссылке: Discord проксирует и кэширует её, поэтому каждый
-# показ баннера не грузит хост бота. Используется везде: карточка панели заявок,
-# карточка самой заявки, личные сообщения, welcome-карточка и панель голосовых комнат.
-FAMILY_BRAND_BANNER_URL = (
-    "https://raw.githubusercontent.com/starbowteam/Midora-ASIX/refs/heads/main/assets/federal_banner.gif"
-)
+# Единственный фирменный баннер семьи (анимированный GIF). Временно лежит на
+# внешнем хостинге: прямая ссылка отдаёт image/gif, Discord проксирует и
+# кэширует её, поэтому каждый показ баннера не грузит хост бота.
+# Постоянный адрес — assets/federal_banner.gif в репозитории; после загрузки
+# файла через веб-интерфейс GitHub ссылка переключается на raw.githubusercontent.
+FAMILY_BRAND_BANNER_URL = "https://pomf2.lain.la/f/551urwkl.gif"
 PANEL_BANNER_URL = FAMILY_BRAND_BANNER_URL
 
 # Картинка welcome/информации лежит рядом с кодом: подписанные ссылки Discord CDN
@@ -289,8 +288,8 @@ PROJECT_CONFIGS: dict[int, dict[str, Any]] = {
             {
                 "key": FAMQ_SERVER_DENVER,
                 "label": "Арбат РМРП",
-                "emoji": "🏔️",
-                "emoji_text": "🏔️",
+                "emoji": "🇷🇺",
+                "emoji_text": "🇷🇺",
                 "recruiter_roles": [
                     FAMQ_DENVER_RECRUITER_ROLE_ID,
                     CHIEF_RECRUIT_ROLE_ID,

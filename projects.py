@@ -49,7 +49,7 @@ def get_server_label(server: str) -> str:
     if server == FEDRU_APPLICATION_SERVER:
         return f"{EMOJI_ACCEPT_TEXT} FEDERAL RU"
     if server == FAMQ_SERVER_DENVER:
-        return "🏔️ Арбат РМРП"
+        return "🇷🇺 Арбат РМРП"
     if server == FAMQ_SERVER_ORLANDO:
         return f"{EMOJI_ORLANDO_TEXT} Orlando"
     if server == FAMQ_SERVER_SF:
