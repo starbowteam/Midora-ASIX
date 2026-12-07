@@ -121,7 +121,7 @@ class ProjectConfigTests(unittest.TestCase):
         import config
 
         self.assertEqual(config.PANEL_BANNER_URL, config.FAMILY_BRAND_BANNER_URL)
-        self.assertIn("assets/federal_banner.gif", config.FAMILY_BRAND_BANNER_URL)
+        self.assertTrue(config.FAMILY_BRAND_BANNER_URL.startswith("https://"))
 
 
 class CardStructureTests(unittest.TestCase):

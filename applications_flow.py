@@ -34,7 +34,6 @@ from interactions import LoggedErrorsMixin, ack_interaction
 from logs import send_application_log
 from projects import (
     can_manage_application,
-    get_custom_emoji_markup,
     get_guild_emoji_text,
     get_manageable_application_options,
     get_project,
@@ -92,7 +91,7 @@ class ApplicationPanelCard(LoggedErrorsMixin, discord.ui.LayoutView):
         self.guild_id = guild_id
         actual_guild = guild or bot.get_guild(guild_id)
         intro_emoji = get_guild_emoji_text(actual_guild, EMOJI_APPLICATION_INTRO_ID, "✦")
-        denver_emoji = get_custom_emoji_markup(actual_guild, DENVER_EMOJI_ID, "Arbat")
+        arbat_emoji = "🇷🇺"
         is_open = bool(get_visible_application_options(guild_id))
 
         apply_button = discord.ui.Button(
@@ -109,7 +108,7 @@ class ApplicationPanelCard(LoggedErrorsMixin, discord.ui.LayoutView):
             large_separator(),
             discord.ui.TextDisplay(
                 "Заполни анкету — после проверки рекрутеры свяжутся с тобой.\n\n"
-                f"**Заявки принимаются на сервере {denver_emoji} Арбат РМРП.**"
+                f"**Заявки принимаются на сервере {arbat_emoji} Арбат РМРП.**"
             ),
             small_separator(),
             discord.ui.TextDisplay(
